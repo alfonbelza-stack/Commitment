@@ -1,0 +1,13 @@
+{
+  "name": "yemot-google-sheets-api",
+  "version": "1.0.0",
+  "description": "API for updating donations in Google Sheets from Yemot HaMashiach",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "googleapis": "^144.0.0"
+  }
+}
