@@ -32,16 +32,39 @@ app.all("/donation", async (req, res) => {
         .send("id_list_message=t-כתובת המערכת אינה מוגדרת.");
     }
 
-    const fundraiserCode = getValue(req, "fundraiser_code");
-    const donorCode = getValue(req, "donor_code");
-    const amount = getValue(req, "amount");
+    const fundraiserCode = getValue(
+      req,
+      "fundraiser_code"
+    );
+    
+    const donorCode = getValue(
+      req,
+      "donor_code"
+    );
+    
+    const amount = getValue(
+      req,
+      "amount"
+    );
+    
+    const paymentType = getValue(
+      req,
+      "payment_type"
+    );
+    
+    const creditCardCode = getValue(
+      req,
+      "CreditCard_CODE"
+    );
 
     const url = new URL(GOOGLE_APPS_SCRIPT_URL);
 
     url.searchParams.set("fundraiser_code", fundraiserCode);
     url.searchParams.set("donor_code", donorCode);
     url.searchParams.set("amount", amount);
-
+    url.searchParams.set("payment_type", paymentType);
+    url.searchParams.set("CreditCard_CODE", creditCardCode);
+    
     const googleResponse = await fetch(url);
 
     const text = await googleResponse.text();
