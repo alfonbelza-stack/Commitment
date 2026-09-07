@@ -85,6 +85,121 @@ app.all("/donation", async (req, res) => {
   }
 });
 
+// =====================================================
+// תוספות: שלושה קישורים חדשים
+// =====================================================
+
+// 1. קישור קצר ל-Cron-job
+// כתובת:
+// https://commitment-5wo2.onrender.com/ping
+app.get("/ping", (req, res) => {
+  res
+    .status(200)
+    .type("text/plain")
+    .send("OK");
+});
+
+
+// פונקציה כללית לקריאה ל-Google Apps Script
+async function callGoogleAppsScript(params) {
+  const readScriptUrl =
+    process.env.GOOGLE_READ_SCRIPT_URL || GOOGLE_APPS_SCRIPT_URL;
+
+  if (!readScriptUrl) {
+    throw new Error("Google Apps Script URL is not configured");
+  }
+
+  const url = new URL(readScriptUrl);
+
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, value || "");
+  }
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Google Apps Script returned ${response.status}`);
+  }
+
+  return await response.text();
+}
+
+
+// 2. קבלת נתוני ישיבה לפי קוד מתרים
+//
+// כתובת לדוגמה:
+// https://commitment-5wo2.onrender.com/yeshiva?fundraiser_code=123
+//
+// הקוד מועבר ל-Google Apps Script לקריאה בלבד.
+app.all("/yeshiva", async (req, res) => {
+  try {
+    const fundraiserCode = getValue(req, "fundraiser_code");
+
+    if (!fundraiserCode) {
+      return res
+        .status(200)
+        .type("text/plain")
+        .send("id_list_message=t-לא התקבל קוד מתרים.");
+    }
+
+    const text = await callGoogleAppsScript({
+      action: "get_yeshiva",
+      fundraiser_code: fundraiserCode
+    });
+
+    return res
+      .status(200)
+      .set("Content-Type", "text/plain; charset=utf-8")
+      .send(text);
+
+  } catch (error) {
+    console.error("Yeshiva read error:", error);
+
+    return res
+      .status(200)
+      .set("Content-Type", "text/plain; charset=utf-8")
+      .send("id_list_message=t-אירעה תקלה בקריאת נתוני הישיבה.");
+  }
+});
+
+
+// 3. בדיקת תשלום של בחור לפי קוד בחור
+//
+// כתובת לדוגמה:
+// https://commitment-5wo2.onrender.com/student?student_code=123
+//
+// הנתיב הזה מיועד לקריאה בלבד ואינו מעדכן את Google Sheets.
+app.all("/student", async (req, res) => {
+  try {
+    const studentCode = getValue(req, "student_code");
+
+    if (!studentCode) {
+      return res
+        .status(200)
+        .type("text/plain")
+        .send("id_list_message=t-לא התקבל קוד בחור.");
+    }
+
+    const text = await callGoogleAppsScript({
+      action: "check_student",
+      student_code: studentCode
+    });
+
+    return res
+      .status(200)
+      .set("Content-Type", "text/plain; charset=utf-8")
+      .send(text);
+
+  } catch (error) {
+    console.error("Student read error:", error);
+
+    return res
+      .status(200)
+      .set("Content-Type", "text/plain; charset=utf-8")
+      .send("id_list_message=t-אירעה תקלה בבדיקת התשלום.");
+  }
+});
+
 app.listen(PORT, () => {
   console.log("Render server is running.");
 });
