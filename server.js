@@ -200,6 +200,29 @@ app.all("/student", async (req, res) => {
   }
 });
 
+// 3. בדיקת תשלום של כל הבחורים
+
+app.all("/total", async (req, res) => {
+  try {
+    const text = await callGoogleAppsScript({
+      action: "get_total"
+    });
+
+    return res
+      .status(200)
+      .set("Content-Type", "text/plain; charset=utf-8")
+      .send(text);
+
+  } catch (error) {
+    console.error("Total read error:", error);
+
+    return res
+      .status(200)
+      .set("Content-Type", "text/plain; charset=utf-8")
+      .send("id_list_message=t-אירעה תקלה בקריאת הנתונים הכלליים.");
+  }
+});
+
 app.listen(PORT, () => {
   console.log("Render server is running.");
 });
