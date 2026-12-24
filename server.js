@@ -227,6 +227,29 @@ app.all("/total", async (req, res) => {
   }
 });
 
+// הגדרת בחור כחתן
+app.all("/chatan", async (req, res) => {
+  res.set("Content-Type", "text/plain; charset=utf-8");
+
+  try {
+    const studentCode = getValue(req, "student_code");
+
+    if (!studentCode) {
+      return res.send("id_list_message=t-לא התקבל קוד בחור.");
+    }
+
+    const url = new URL(GOOGLE_APPS_SCRIPT_URL);
+    url.searchParams.set("chatan_code", studentCode);
+    url.searchParams.set("chatan_confirm", getValue(req, "chatan_confirm"));
+
+    const googleResponse = await fetch(url);
+    return res.send(await googleResponse.text());
+  } catch (error) {
+    console.error("Chatan error:", error);
+    return res.send("id_list_message=t-אירעה תקלה בהגדרת החתן.");
+  }
+});
+
 app.listen(PORT, () => {
   console.log("Render server is running.");
 });
