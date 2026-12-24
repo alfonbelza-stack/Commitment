@@ -57,6 +57,8 @@ app.all("/donation", async (req, res) => {
       "CreditCard_CODE"
     );
 
+    const addConfirm = getValue(req, "add_confirm");
+    const apiCallId = getValue(req, "ApiCallId");
     const url = new URL(GOOGLE_APPS_SCRIPT_URL);
 
     url.searchParams.set("fundraiser_code", fundraiserCode);
@@ -64,6 +66,8 @@ app.all("/donation", async (req, res) => {
     url.searchParams.set("amount", amount);
     url.searchParams.set("payment_type", paymentType);
     url.searchParams.set("CreditCard_CODE", creditCardCode);
+    url.searchParams.set("add_confirm", addConfirm);
+    url.searchParams.set("ApiCallId", apiCallId);
     
     const googleResponse = await fetch(url);
 
