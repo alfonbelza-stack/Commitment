@@ -51,6 +51,11 @@ app.all("/donation", async (req, res) => {
       req,
       "payment_type"
     );
+
+    const ApiPhone = getValue(
+      req,
+      "ApiPhone"
+    );
     
     const creditCardCode = getValue(
       req,
