@@ -247,6 +247,7 @@ app.all("/chatan", async (req, res) => {
     const url = new URL(GOOGLE_APPS_SCRIPT_URL);
     url.searchParams.set("chatan_code", studentCode);
     url.searchParams.set("chatan_confirm", getValue(req, "chatan_confirm"));
+    url.searchParams.set("ApiPhone", getValue(req, "ApiPhone"));
 
     const googleResponse = await fetch(url);
     return res.send(await googleResponse.text());
