@@ -73,7 +73,8 @@ app.all("/donation", async (req, res) => {
     url.searchParams.set("CreditCard_CODE", creditCardCode);
     url.searchParams.set("add_confirm", addConfirm);
     url.searchParams.set("ApiCallId", apiCallId);
-    
+    url.searchParams.set("ApiPhone", ApiPhone);
+
     const googleResponse = await fetch(url);
 
     const text = await googleResponse.text();
