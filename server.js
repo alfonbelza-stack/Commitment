@@ -257,6 +257,11 @@ app.all("/chatan", async (req, res) => {
   }
 });
 
+// פינג קל: מחזיר רק no
+app.get('/ping', (req, res) => {
+  res.type('text/plain').send('no');
+});
+
 app.listen(PORT, () => {
   console.log("Render server is running.");
 });
